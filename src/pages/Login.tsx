@@ -35,8 +35,6 @@ export default function Login() {
 
             const usuarioResponse = await api.get("/Auth/me");
 
-            console.log("USUÁRIO LOGADO:", usuarioResponse.data);
-
             const usuario = usuarioResponse.data.data;
 
             localStorage.setItem("usuarioId", usuario.id);

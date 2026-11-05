@@ -121,19 +121,10 @@ function EditarTransacao() {
                 categoriaId: Number(categoriaId)
             };
 
-            console.log("========== ATUALIZANDO TRANSAÇÃO ==========");
-            console.log("ID:", id);
-            console.log("Dados enviados:", dados);
-            console.log("============================================");
-
-            const response = await api.put(
+            await api.put(
                 "/Transacoes",
                 dados
             );
-
-            console.log("========== RESPOSTA UPDATE ==========");
-            console.log(response.data);
-            console.log("=====================================");
 
             navigate("/transacoes");
 

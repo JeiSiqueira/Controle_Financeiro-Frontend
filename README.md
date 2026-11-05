@@ -86,7 +86,7 @@ A comunicação entre frontend e backend é realizada através de requisições 
 ## Estrutura do projeto
 
 ```text
-frontend/
+Controle_Financeiro-Frontend/
 │
 ├── public/
 │
@@ -105,6 +105,7 @@ frontend/
 │   │   ├── EditarTransacao.tsx
 │   │   ├── Login.tsx
 │   │   ├── Login.css
+│   │   ├── Me.tsx
 │   │   ├── NovaTransacao.tsx
 │   │   ├── NovaTransacao.css
 │   │   ├── Relatorios.tsx
@@ -182,7 +183,21 @@ cd Controle_Financeiro-Frontend
 npm install
 ```
 
-### 4. Execute o projeto
+### 4. Configure a URL da API
+
+Copie o arquivo de exemplo e ajuste a porta conforme a saída do `dotnet run` na API:
+
+```bash
+cp .env.example .env
+```
+
+```env
+VITE_API_URL=http://localhost:5015/api
+```
+
+Sem o arquivo `.env`, a aplicação usa `http://localhost:5015/api` como padrão.
+
+### 5. Execute o projeto
 
 ```bash
 npm run dev

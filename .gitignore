@@ -23,3 +23,7 @@ dist-ssr
 *.sln
 *.sw?
 .vs
+
+# Variaveis de ambiente locais
+.env
+.env.local

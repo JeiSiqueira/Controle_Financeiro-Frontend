@@ -75,9 +75,6 @@ function NovaTransacao() {
                 await carregarCategorias();
             }
 
-            console.log("Categoria selecionada:", categoriaSelecionadaId);
-            console.log("Categorias disponíveis:", categorias);
-
             await api.post("/Transacoes", {
                 descricao,
                 valor: Number(valor),
