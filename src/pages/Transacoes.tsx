@@ -23,15 +23,11 @@ function Transacoes() {
     // Filtro por mês
     const [mesSelecionado, setMesSelecionado] = useState("todos");
 
+    // Modal de exclusão
+    const [transacaoParaExcluir, setTransacaoParaExcluir] =
+        useState<number | null>(null);
+
     async function excluirTransacao(id: number) {
-
-        const confirmar = window.confirm(
-            "Tem certeza que deseja excluir esta transação?"
-        );
-
-        if (!confirmar) {
-            return;
-        }
 
         try {
 
@@ -263,7 +259,7 @@ function Transacoes() {
                                         key={transacao.id}
                                     >
 
-                                        {/* OPÇÕES FICAM ACIMA */}
+                                        {/* OPÇÕES */}
                                         <div className="transacao-opcoes">
 
                                             <span className="transacao-opcoes-titulo">
@@ -286,7 +282,7 @@ function Transacoes() {
                                                 <button
                                                     className="excluir-button"
                                                     onClick={() =>
-                                                        excluirTransacao(
+                                                        setTransacaoParaExcluir(
                                                             transacao.id
                                                         )
                                                     }
@@ -298,7 +294,7 @@ function Transacoes() {
 
                                         </div>
 
-                                        {/* INFORMAÇÕES ABAIXO */}
+                                        {/* INFORMAÇÕES */}
                                         <div className="transacao-informacoes">
 
                                             <div className="transacao-campo">
@@ -392,6 +388,61 @@ function Transacoes() {
                 </section>
 
             </main>
+
+            {/* MODAL DE CONFIRMAÇÃO DE EXCLUSÃO */}
+            {transacaoParaExcluir !== null && (
+
+                <div className="modal-overlay">
+
+                    <div className="modal-exclusao">
+
+                        <div className="modal-icone">
+                            !
+                        </div>
+
+                        <h2>
+                            Excluir transação?
+                        </h2>
+
+                        <p>
+                            Tem certeza que deseja excluir esta transação?
+                            <br />
+                            Essa ação não poderá ser desfeita.
+                        </p>
+
+                        <div className="modal-acoes">
+
+                            <button
+                                className="modal-cancelar"
+                                onClick={() =>
+                                    setTransacaoParaExcluir(null)
+                                }
+                            >
+                                Cancelar
+                            </button>
+
+                            <button
+                                className="modal-confirmar"
+                                onClick={async () => {
+
+                                    await excluirTransacao(
+                                        transacaoParaExcluir
+                                    );
+
+                                    setTransacaoParaExcluir(null);
+                                }}
+                            >
+                                Excluir transação
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            )}
+
         </>
     );
 }

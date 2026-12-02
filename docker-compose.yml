@@ -1,0 +1,61 @@
+# Ambiente LOCAL de desenvolvimento
+# Pre-requisito: repositorios clonados lado a lado
+#   Controle_Financeiro/
+#   ├── backend/
+#   └── frontend/   <- rode "docker compose up --build" aqui
+name: controle-financeiro-dev
+
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: controle_financeiro
+      MYSQL_USER: app
+      MYSQL_PASSWORD: app123
+      MYSQL_ROOT_PASSWORD: root123
+    ports:
+      - "3307:3306"   # 3307 no host para nao conflitar com um MySQL local
+    volumes:
+      - mysql_dev_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot123"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development          # habilita Swagger
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: "Server=db;Port=3306;Database=controle_financeiro;User=app;Password=app123;"
+      Jwt__Key: "chave-de-desenvolvimento-local-com-pelo-menos-32-caracteres"
+      Database__ApplyMigrationsOnStartup: "true"
+    ports:
+      - "5015:8080"   # mesma porta usada pelo frontend fora do Docker
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    restart: unless-stopped
+    depends_on:
+      - api
+    environment:
+      VITE_API_URL: http://localhost:5015/api   # acessada pelo navegador do host
+      CHOKIDAR_USEPOLLING: "true"               # hot reload com volumes no Windows
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./:/app
+      - /app/node_modules   # preserva node_modules do container
+
+volumes:
+  mysql_dev_data:

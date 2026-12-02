@@ -34,6 +34,7 @@ function EditarTransacao() {
         try {
 
             setCarregando(true);
+            setErro("");
 
             const [transacaoResponse, categoriasResponse] =
                 await Promise.all([
@@ -43,6 +44,9 @@ function EditarTransacao() {
 
             const transacao =
                 transacaoResponse.data.data;
+
+            const categoriasApi =
+                categoriasResponse.data.data;
 
             setDescricao(transacao.descricao);
             setValor(String(transacao.valor));
@@ -56,13 +60,45 @@ function EditarTransacao() {
             setData(dataFormatada);
 
             setTipo(transacao.tipo);
-            setCategoriaId(
-                String(transacao.categoriaId)
-            );
 
-            setCategorias(
-                categoriasResponse.data.data
-            );
+            setCategorias(categoriasApi);
+
+            /*
+             * Recupera a categoria da transação.
+             *
+             * Primeiro tenta usar categoriaId.
+             * Se não existir, tenta encontrar pelo nome da categoria.
+             */
+            let categoriaSelecionada = "";
+
+            if (
+                transacao.categoriaId !== null &&
+                transacao.categoriaId !== undefined
+            ) {
+
+                categoriaSelecionada =
+                    String(transacao.categoriaId);
+
+            } else if (
+                transacao.categoria &&
+                typeof transacao.categoria === "string"
+            ) {
+
+                const categoriaEncontrada =
+                    categoriasApi.find(
+                        (categoria: Categoria) =>
+                            categoria.nome.toLowerCase() ===
+                            transacao.categoria.toLowerCase()
+                    );
+
+                if (categoriaEncontrada) {
+
+                    categoriaSelecionada =
+                        String(categoriaEncontrada.id);
+                }
+            }
+
+            setCategoriaId(categoriaSelecionada);
 
         } catch (error) {
 
@@ -108,6 +144,21 @@ function EditarTransacao() {
             return;
         }
 
+        const categoriaIdNumero =
+            Number(categoriaId);
+
+        if (
+            !Number.isInteger(categoriaIdNumero) ||
+            categoriaIdNumero <= 0
+        ) {
+
+            setErro(
+                "Selecione uma categoria válida."
+            );
+
+            return;
+        }
+
         try {
 
             setSalvando(true);
@@ -118,11 +169,11 @@ function EditarTransacao() {
                 valor: Number(valor),
                 data: data,
                 tipo: tipo,
-                categoriaId: Number(categoriaId)
+                categoriaId: categoriaIdNumero
             };
 
             await api.put(
-                "/Transacoes",
+                `/Transacoes/${id}`,
                 dados
             );
 
@@ -130,11 +181,16 @@ function EditarTransacao() {
 
         } catch (error: any) {
 
-            console.error("Erro:", error);
+            console.error(
+                "Erro:",
+                error
+            );
+
             console.error(
                 "Status:",
                 error.response?.status
             );
+
             console.error(
                 "Resposta:",
                 error.response?.data
@@ -148,8 +204,11 @@ function EditarTransacao() {
                 error.response?.data?.message ||
                 "Não foi possível atualizar a transação."
             );
+
         } finally {
+
             setSalvando(false);
+
         }
     }
 
