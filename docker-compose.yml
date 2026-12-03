@@ -38,8 +38,20 @@ services:
       ConnectionStrings__DefaultConnection: "Server=db;Port=3306;Database=controle_financeiro;User=app;Password=app123;"
       Jwt__Key: "chave-de-desenvolvimento-local-com-pelo-menos-32-caracteres"
       Database__ApplyMigrationsOnStartup: "true"
+      # E-mails (recuperação de senha) vão para o Mailpit: http://localhost:8025
+      Email__SmtpHost: mailpit
+      Email__SmtpPort: "1025"
+      Email__Remetente: nao-responda@controlefinanceiro.local
+      Email__FrontendUrl: http://localhost:5173
     ports:
       - "5015:8080"   # mesma porta usada pelo frontend fora do Docker
+
+  # Caixa de e-mail falsa para desenvolvimento (captura tudo, não envia nada)
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports:
+      - "8025:8025"   # interface web
 
   frontend:
     build:

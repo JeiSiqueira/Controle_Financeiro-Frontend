@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
-import "./Login.css";
+import AuthLayout from "../components/AuthLayout";
 
 export default function Login() {
     const [email, setEmail] = useState("");
@@ -63,212 +63,113 @@ export default function Login() {
     }
 
     return (
-        <main className="login-page">
+        <AuthLayout>
 
-            <section className="login-visual">
+            <div className="login-header">
 
-                <div className="visual-content">
+                <span className="welcome-label">
+                    BEM-VINDO DE VOLTA
+                </span>
 
-                    <div className="brand">
+                <h2>
+                    Acesse sua conta
+                </h2>
 
-                        <div className="brand-icon">
-                            $
-                        </div>
+                <p>
+                    Entre para acompanhar suas finanças.
+                </p>
 
-                        <span>
-                            Controle Financeiro
-                        </span>
+            </div>
 
-                    </div>
+            <form onSubmit={handleLogin}>
 
-                    <div className="visual-text">
+                <div className="form-group">
 
-                        <h1>
-                            Organize suas finanças.
-                        </h1>
+                    <label htmlFor="email">
+                        E-mail
+                    </label>
 
-                        <p>
-                            Tenha mais controle sobre suas receitas,
-                            despesas e objetivos financeiros.
-                        </p>
-
-                    </div>
-
-                    <div className="finance-card">
-
-                        <div className="finance-card-header">
-
-                            <span>
-                                Saldo disponível
-                            </span>
-
-                            <span>
-                                •••
-                            </span>
-
-                        </div>
-
-                        <strong>
-                            R$ 4.850,00
-                        </strong>
-
-                        <div className="finance-bars">
-
-                            <div className="bar bar-one"></div>
-                            <div className="bar bar-two"></div>
-                            <div className="bar bar-three"></div>
-                            <div className="bar bar-four"></div>
-                            <div className="bar bar-five"></div>
-
-                        </div>
-
-                        <div className="finance-card-footer">
-
-                            <span>
-                                Receitas
-                            </span>
-
-                            <span>
-                                Despesas
-                            </span>
-
-                        </div>
-
-                    </div>
+                    <input
+                        id="email"
+                        type="email"
+                        placeholder="Digite seu e-mail"
+                        value={email}
+                        onChange={(event) =>
+                            setEmail(event.target.value)
+                        }
+                    />
 
                 </div>
 
-            </section>
+                <div className="form-group">
 
-            <section className="login-form-section">
+                    <div className="password-label">
 
-                <div className="login-container">
-
-                    <div className="mobile-brand">
-
-                        <div className="brand-icon">
-                            $
-                        </div>
-
-                        <span>
-                            Controle Financeiro
-                        </span>
-
-                    </div>
-
-                    <div className="login-header">
-
-                        <span className="welcome-label">
-                            BEM-VINDO DE VOLTA
-                        </span>
-
-                        <h2>
-                            Acesse sua conta
-                        </h2>
-
-                        <p>
-                            Entre para acompanhar suas finanças.
-                        </p>
-
-                    </div>
-
-                    <form onSubmit={handleLogin}>
-
-                        <div className="form-group">
-
-                            <label htmlFor="email">
-                                E-mail
-                            </label>
-
-                            <input
-                                id="email"
-                                type="email"
-                                placeholder="Digite seu e-mail"
-                                value={email}
-                                onChange={(event) =>
-                                    setEmail(event.target.value)
-                                }
-                            />
-
-                        </div>
-
-                        <div className="form-group">
-
-                            <div className="password-label">
-
-                                <label htmlFor="senha">
-                                    Senha
-                                </label>
-
-                                <button
-                                    type="button"
-                                    className="forgot-password"
-                                    onClick={() =>
-                                        setMensagem(
-                                            "A recuperação de senha será adicionada em breve."
-                                        )
-                                    }
-                                >
-                                    Esqueci minha senha
-                                </button>
-
-                            </div>
-
-                            <input
-                                id="senha"
-                                type="password"
-                                placeholder="Digite sua senha"
-                                value={senha}
-                                onChange={(event) =>
-                                    setSenha(event.target.value)
-                                }
-                            />
-
-                        </div>
-
-                        <button
-                            className="login-button"
-                            type="submit"
-                            disabled={carregando}
-                        >
-                            {carregando
-                                ? "Entrando..."
-                                : "Entrar"}
-                        </button>
-
-                    </form>
-
-                    {mensagem && (
-                        <p
-                            className={
-                                mensagem.includes("sucesso")
-                                    ? "login-message success"
-                                    : "login-message"
-                            }
-                        >
-                            {mensagem}
-                        </p>
-                    )}
-
-                    <div className="register-section">
-
-                        <span>
-                            Ainda não possui uma conta?
-                        </span>
+                        <label htmlFor="senha">
+                            Senha
+                        </label>
 
                         <button
                             type="button"
-                            onClick={() => navigate("/cadastro")}
+                            className="forgot-password"
+                            onClick={() => navigate("/esqueci-senha")}
                         >
-                            Criar uma conta
+                            Esqueci minha senha
                         </button>
 
                     </div>
 
+                    <input
+                        id="senha"
+                        type="password"
+                        placeholder="Digite sua senha"
+                        value={senha}
+                        onChange={(event) =>
+                            setSenha(event.target.value)
+                        }
+                    />
+
                 </div>
 
-            </section>
+                <button
+                    className="login-button"
+                    type="submit"
+                    disabled={carregando}
+                >
+                    {carregando
+                        ? "Entrando..."
+                        : "Entrar"}
+                </button>
 
-        </main>
+            </form>
+
+            {mensagem && (
+                <p
+                    className={
+                        mensagem.includes("sucesso")
+                            ? "login-message success"
+                            : "login-message"
+                    }
+                >
+                    {mensagem}
+                </p>
+            )}
+
+            <div className="register-section">
+
+                <span>
+                    Ainda não possui uma conta?
+                </span>
+
+                <button
+                    type="button"
+                    onClick={() => navigate("/cadastro")}
+                >
+                    Criar uma conta
+                </button>
+
+            </div>
+
+        </AuthLayout>
     );
 }
