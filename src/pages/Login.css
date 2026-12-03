@@ -408,3 +408,18 @@
         gap: 8px;
     }
 }
+
+/* =========================
+   RECUPERAÇÃO DE SENHA
+========================= */
+
+.auth-hint {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.auth-next-button {
+    margin-top: 18px;
+}
